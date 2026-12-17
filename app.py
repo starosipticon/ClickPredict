@@ -16,7 +16,16 @@ def build_app():
                 title=gr.Textbox(label='Название видео')
                 rights=gr.Checkbox(label='Подтверждаю право использования')
                 run=gr.Button('Анализировать',variant='primary',elem_id='cp-run')
-                gr.Examples([[str(f),'Demo video',False] for f in sorted(samples.glob('*.png'))],inputs=[image,title,rights])
+                gr.Examples(
+                    examples=[
+                    [str(samples / "gaming.png"), "BUILD YOUR PC", False],
+                    [str(samples / "tech.png"), "TECH REVIEW", False],
+                    [str(samples / "dark.png"), "MY NEW VIDEO", False]
+                    ],
+                    inputs=[image, title, rights],
+                    cache_examples=False,
+                    label="Демонстрационные обложки"
+                    )
             with gr.Column(elem_id="cp-result"):
                 output=gr.Markdown('Загрузите обложку или выберите пример.',elem_id='cp-output')
                 action=gr.Radio(list(ACTIONS),label='Оцените результат анализа',value='Принять рекомендации')
