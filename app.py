@@ -37,4 +37,4 @@ def build_app():
 
 if __name__ == "__main__":
     demo = build_app()
-    demo.launch(share=True, server_name="127.0.0.1", theme=gr.themes.Base(primary_hue='red',neutral_hue='slate').set(body_background_fill='#12161c',body_background_fill_dark='#12161c',body_text_color='#f1f4f8',body_text_color_dark='#f1f4f8',block_background_fill='#202731',block_background_fill_dark='#202731',input_background_fill='#2b333e',input_background_fill_dark='#2b333e'), css=css)
+    demo.launch(share=True, server_name="127.0.0.1", allowed_paths=[str(samples)], theme=gr.themes.Base(primary_hue='red',neutral_hue='slate').set(body_background_fill='#12161c',body_background_fill_dark='#12161c',body_text_color='#f1f4f8',body_text_color_dark='#f1f4f8',block_background_fill='#202731',block_background_fill_dark='#202731',input_background_fill='#2b333e',input_background_fill_dark='#2b333e'), css=css)
